@@ -5,66 +5,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Корпоратив 18 грудня</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap">
-<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Rubik:wght@400;500&display=swap">
+<style>body{margin:0}img{max-width:100%}</style>
 <style>
-/* Layout: short masthead with the date, then two card grids (Solomianskyi first, other districts after) */
-:root{--bg:#f3f5f7;--surface:#ffffff;--ink:#16202b;--muted:#5b6876;--line:#dbe1e7;--accent:#1f5f8b;--free:#1e7a4c;--free-bg:#e3f3ea;--busy:#a23b2a;--busy-bg:#f8e6e2;--unk:#5f6873;--unk-bg:#eceff2;--warn:#8a5a00;--warn-bg:#fbf0d9;
---display:"Unbounded",system-ui,sans-serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--surface:#18212b;--ink:#e6ecf2;--muted:#9aa7b4;--line:#2a3643;--accent:#7cb8e4;--free:#6fd49c;--free-bg:#173526;--busy:#f0927f;--busy-bg:#3a1f1a;--unk:#a3adb8;--unk-bg:#232d38;--warn:#f1c46b;--warn-bg:#3a2e14;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10161d;--surface:#18212b;--ink:#e6ecf2;--muted:#9aa7b4;--line:#2a3643;--accent:#7cb8e4;--free:#6fd49c;--free-bg:#173526;--busy:#f0927f;--busy-bg:#3a1f1a;--unk:#a3adb8;--unk-bg:#232d38;--warn:#f1c46b;--warn-bg:#3a2e14;color-scheme:dark}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
-.wrap{max-width:1180px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
-a{color:var(--accent)} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.mast{display:grid;gap:14px}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,5vw,46px);line-height:1.1;margin:0;text-wrap:balance}
-h1 .date{color:var(--accent)}
-.lead{max-width:68ch;margin:0;color:var(--muted)}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0;padding:0;list-style:none}
-.facts li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
-.facts b{font-variant-numeric:tabular-nums}
-h2{font-family:var(--display);font-weight:500;font-size:20px;margin:0}
+/* Layout: winter invitation. Single deliberate dark look: night navy paper, gold foil rules and frames. Masthead like an invitation card, then framed menu-style venue cards. */
+:root{--bg:#101a33;--paper:#14213d;--card:#18284a;--ink:#f3ead7;--muted:#b9b2a2;--gold:#d4a94e;--gold-soft:#d4a94e55;--gold-ink:#1a1405;--free:#e7c46f;--busy:#e08a7a;--warn:#f0c987;
+--display:"Cormorant Garamond","Georgia","Times New Roman",serif;--body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+a{color:var(--gold);text-underline-offset:3px;text-decoration-color:var(--gold-soft)} a:hover{text-decoration-color:var(--gold)} a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mast{position:relative;background:var(--paper);border:1px solid var(--gold);border-radius:4px;padding:40px clamp(18px,5vw,56px);display:grid;gap:16px;justify-items:center;text-align:center;overflow:hidden}
+.mast::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold-soft);border-radius:2px;pointer-events:none}
+.flake{width:26px;height:26px;color:var(--gold)}
+.eyebrow{font-family:var(--display);font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,7vw,76px);line-height:1;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1 .date{display:block;color:var(--gold);font-style:italic;font-weight:600}
+.rule{width:min(320px,70%);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.lead{max-width:62ch;margin:0;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:4px 0 0;padding:0;list-style:none}
+.facts li{border:1px solid var(--gold-soft);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.6vw,34px);margin:0;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:var(--gold-soft)}
 .sec{display:grid;gap:14px}.sec>p{margin:0;color:var(--muted);max-width:70ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
-.card.free{border-color:var(--free);box-shadow:0 0 0 1px var(--free)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--gold-soft);border-radius:4px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0;position:relative}
+.card.free{border-color:var(--gold);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--gold-soft)}
 .card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.card h3{font-family:var(--display);font-weight:500;font-size:17px;margin:0;line-height:1.25;min-width:0}
-.card h3 a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}
-.status{flex:none;max-width:55%;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;text-align:right}
-.s-free{background:var(--free-bg);color:var(--free)}.s-busy{background:var(--busy-bg);color:var(--busy)}.s-unknown{background:var(--unk-bg);color:var(--unk)}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-size:14px}
-.cuisine{color:var(--muted)}.rating b,.dist{font-variant-numeric:tabular-nums}.muted{color:var(--muted)}
-dl{margin:0;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
-dl div{display:grid;grid-template-columns:110px 1fr;gap:8px}
-dt{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.card h3{font-family:var(--display);font-weight:700;font-size:24px;margin:0;line-height:1.1;min-width:0}
+.card h3 a{color:var(--ink);text-decoration-color:var(--gold-soft)}
+.status{flex:none;max-width:55%;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;text-align:right;border:1px solid currentColor}
+.s-free{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}.s-busy{color:var(--busy)}.s-unknown{color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-size:14px;color:var(--muted)}
+.rating b{color:var(--gold);font-weight:500;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}
+.dist{font-variant-numeric:tabular-nums}
+dl{margin:0;display:grid;gap:7px;border-top:1px solid var(--gold-soft);padding-top:12px}
+dl div{display:grid;grid-template-columns:112px 1fr;gap:8px}
+dt{font-family:var(--display);font-size:15px;font-weight:600;color:var(--gold);line-height:1.4}
 dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .phone{user-select:all;font-variant-numeric:tabular-nums}
-.warn{display:inline-block;background:var(--warn-bg);color:var(--warn);font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px}
-.foot{color:var(--muted);font-size:13px;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:16px}
+.warn{display:inline-block;border:1px solid var(--warn);color:var(--warn);font-size:12px;padding:0 8px;border-radius:999px}
+.foot{color:var(--muted);font-size:13px;display:grid;gap:6px;border-top:1px solid var(--gold-soft);padding-top:18px;text-align:center;justify-items:center}
 .foot p{margin:0;max-width:80ch}
 @media (max-width:420px){dl div{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:no-preference){.flake{animation:spin 24s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
 
-.authbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
-.authbar p{margin:0;flex:1 1 260px;min-width:0;color:var(--muted)}
-.btn{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-.btn:focus-visible,.like:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.vote{display:flex;align-items:center;gap:10px}
-.like{font:inherit;font-weight:700;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--free);background:var(--surface);color:var(--free);border-radius:999px;padding:6px 14px;cursor:pointer}
-.like[aria-pressed="true"]{background:var(--free);color:var(--surface)}
-.like:disabled{opacity:.55;cursor:not-allowed}
-.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
-.err{color:var(--busy)}
+.authbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;border-top:1px solid var(--gold-soft);border-bottom:1px solid var(--gold-soft);padding:14px 8px;font-size:14px;text-align:center}
+.authbar p{margin:0;max-width:70ch;color:var(--muted)}
+.vote{display:flex;align-items:center;gap:12px}
+.like{font:inherit;font-weight:500;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:7px 16px;cursor:pointer;transition:background .2s,color .2s}
+.like:hover{background:#d4a94e1f}
+.like[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+.like:disabled{opacity:.55;cursor:wait}
+.like:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.count{font-family:var(--display);font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.err{color:var(--busy)!important}
 </style>
 </head>
 <body>
 <main class="wrap">
 <section class="mast">
- <span class="eyebrow">Корпоративна вечеря · компанія до 30 гостей</span>
+ <svg class="flake" viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M20 3v34M5.3 11.5l29.4 17M5.3 28.5l29.4-17"/><path d="M15 6l5 4 5-4M15 34l5-4 5 4M6 17l6-1-2-6M34 23l-6 1 2 6M6 23l6 1-2 6M34 17l-6-1 2-6"/></g></svg>
+ <span class="eyebrow">Запрошення · Київ</span>
  <h1>Корпоратив у п'ятницю, <span class="date">18 грудня 2026</span></h1>
- <p class="lead">Добірка ресторанів поблизу Севастопольської площі в Києві. Сюди потрапили заклади з банкетним залом, рейтингом Google від 4,6 і відгуками за 2026 рік. Зеленою рамкою позначено ресторан, який підтвердив вільний зал на 18.12.</p>
+ <div class="rule"></div>
+ <p class="lead">Обираємо ресторан біля Севастопольської площі для компанії до 30 гостей. Тут заклади з банкетним залом, рейтингом Google від 4,6 і відгуками за 2026 рік. Золотою рамкою позначено ресторан, який підтвердив вільний зал на 18.12.</p>
  <ul class="facts">
   <li>Дата: <b>пт, 18.12.2026</b></li>
   <li>Гостей: <b>до 30</b></li>
@@ -72,14 +77,14 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
  </ul>
 </section>
 <section class="authbar" id="authbar">
- <p id="auth-msg">Голосування: поставте 👍 закладу, який вам подобається. Голосувати можна за заклади, що підтвердили вільний зал на 18.12. Один лайк на заклад з одного браузера; повторне натискання знімає лайк.</p>
+ <p id="auth-msg">Голосування: поставте ♡ закладу, який вам подобається. Голосувати можна за заклади, що підтвердили вільний зал на 18.12. Один лайк на заклад з одного браузера; повторне натискання знімає лайк.</p>
 </section>
 <section class="sec">
  <h2>Солом'янський район</h2>
  <p>Спершу заклади з найсвіжішими відгуками в Google. Відстань рахована по прямій від Севастопольської площі.</p>
  <div class="grid"><article class="card unknown">
  <header class="card-h"><h3><a href="https://3m-kyiv.org" target="_blank" rel="noopener">Meet.Meat.Memories (3M)</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">м'ясна, стейки (?)</span><span class="rating"><b>4,9</b> ★ <span class="muted">772 відгуків</span></span><span class="dist">~2,6 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">м'ясна, стейки (?)</span><span class="rating"><b>★ 4,9</b> <span class="muted">772 відгуків</span></span><span class="dist">~2,6 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Академіка Шалімова, 36/1</dd></div>
   <div><dt>Зал</dt><dd>окремий зал до 20; основний до 60 <span class="warn">для 30 тісно</span></dd></div>
@@ -90,7 +95,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25wb1dtMXpWVlJNYzJaTE0wbGhlRVJxTVdGMVVHYxAB!2m1!1s0x40d4cd005aa41da5:0xdbd1681a036a1189!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT25wb1dtMXpWVlJNYzJaTE0wbGhlRVJxTVdGMVVHYxAB" target="_blank" rel="noopener">28.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3><a href="https://top20.ua/kyiv/restoranyi-kafe-baryi/restoranyi/lucca-restoran.html" target="_blank" rel="noopener">Lucca</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">італійська</span><span class="rating"><b>4,7</b> ★ <span class="muted">1 408 відгуків</span></span><span class="dist">~1,3 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">італійська</span><span class="rating"><b>★ 4,7</b> <span class="muted">1 408 відгуків</span></span><span class="dist">~1,3 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Солом'янська, 11</dd></div>
   <div><dt>Зал</dt><dd>другий зал на антресолі 20–40</dd></div>
@@ -101,7 +106,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tFeVJWUnNiVjlrZUhWdVIyaGlUbTAyZGpKalJWRRAB!2m1!1s0x40d4cec69af26101:0x26fdda51a5724298!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT2tFeVJWUnNiVjlrZUhWdVIyaGlUbTAyZGpKalJWRRAB" target="_blank" rel="noopener">28.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3>МАМА МАНАНА Південна</h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">грузинська</span><span class="rating"><b>4,8</b> ★ <span class="muted">10 359 відгуків</span></span><span class="dist">~2,4 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">грузинська</span><span class="rating"><b>★ 4,8</b> <span class="muted">10 359 відгуків</span></span><span class="dist">~2,4 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Георгія Кірпи, 5Б</dd></div>
   <div><dt>Зал</dt><dd>великий заклад; про зал даних немає</dd></div>
@@ -111,9 +116,9 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Примітка</dt><dd>місткість треба уточнити</dd></div>
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tJd1dtaFZjSGRJY1hod2RrMVdNemxXTWxOaFVuYxAB!2m1!1s0x40d4ceecc49e888f:0xf72cc211b543af42!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT2tJd1dtaFZjSGRJY1hod2RrMVdNemxXTWxOaFVuYxAB" target="_blank" rel="noopener">~27.11.2026</a></dd></div>
  </dl></article><article class="card free">
- <header class="card-h"><h3><a href="https://de.restaurantguru.com/Megobari-Kiev" target="_blank" rel="noopener">Megobari</a></h3><span class="status s-free">18.12 вільно</span></header>
- <div class="vote" data-venue="megobari"><button type="button" class="like" disabled aria-pressed="false"><span aria-hidden="true">👍</span> <span class="like-label">Подобається</span></button><span class="count" aria-live="polite">…</span></div>
- <p class="meta"><span class="cuisine">грузинська</span><span class="rating"><b>4,6</b> ★ <span class="muted">488 відгуків</span></span><span class="dist">~0,8 км від Севастопольської пл.</span></p>
+ <header class="card-h"><h3><a href="https://de.restaurantguru.com/Megobari-Kiev" target="_blank" rel="noopener">Megobari</a></h3><span class="status s-free">Вільно 18.12</span></header>
+ <div class="vote" data-venue="megobari"><button type="button" class="like" disabled aria-pressed="false"><span aria-hidden="true">♡</span> <span class="like-label">Подобається</span></button><span class="count" aria-live="polite">…</span></div>
+ <p class="meta"><span class="cuisine">грузинська</span><span class="rating"><b>★ 4,6</b> <span class="muted">488 відгуків</span></span><span class="dist">~0,8 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Максима Кривоноса, 27</dd></div>
   <div><dt>Зал</dt><dd>зал на 2-му поверсі на 30 гостей</dd></div>
@@ -124,7 +129,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pKU1VsOWFVMmR1UVd4U1dXUXlRa2hQTlVNelpWRRAB!2m1!1s0x40d4cf9da84cc813:0x3dbde7ea08774cab!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT2pKU1VsOWFVMmR1UVd4U1dXUXlRa2hQTlVNelpWRRAB" target="_blank" rel="noopener">~27.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3>Барсук на Солом'янці</h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">європейська (?)</span><span class="rating"><b>4,6</b> ★ <span class="muted">318 відгуків</span></span><span class="dist">~1,5 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">європейська (?)</span><span class="rating"><b>★ 4,6</b> <span class="muted">318 відгуків</span></span><span class="dist">~1,5 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Василя Липківського, 37В</dd></div>
   <div><dt>Зал</dt><dd>82 місця у двох залах, є банкетне меню</dd></div>
@@ -135,7 +140,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tOaFRHdzNWbk52YVZsVFkyRTJaemhXYm5OZldIYxAB!2m1!1s0x40d4cf64db183cbd:0xdbda559fec58b2fd!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT2tOaFRHdzNWbk52YVZsVFkyRTJaemhXYm5OZldIYxAB" target="_blank" rel="noopener">~26.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3><a href="https://dediko.com.ua" target="_blank" rel="noopener">Dediko</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">грузинська</span><span class="rating"><b>4,8</b> ★ <span class="muted">1 205 відгуків</span></span><span class="dist">~0,5 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">грузинська</span><span class="rating"><b>★ 4,8</b> <span class="muted">1 205 відгуків</span></span><span class="dist">~0,5 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>просп. Лобановського, 6А (Севастопольська пл.)</dd></div>
   <div><dt>Зал</dt><dd>зал «Ніно» 20–50</dd></div>
@@ -146,7 +151,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pGaGEwSjBjMjlEVHkxWVVqaEtTM2hJTVVSNlRYYxAB!2m1!1s0x40d4cf25231d9651:0x5e815d33be613fff!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT2pGaGEwSjBjMjlEVHkxWVVqaEtTM2hJTVVSNlRYYxAB" target="_blank" rel="noopener">~25.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3>Марані</h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">грузинська (?)</span><span class="rating"><b>4,8</b> ★ <span class="muted">3 980 відгуків</span></span><span class="dist">~2,1 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">грузинська (?)</span><span class="rating"><b>★ 4,8</b> <span class="muted">3 980 відгуків</span></span><span class="dist">~2,1 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>Відрадний просп., 16/50</dd></div>
   <div><dt>Зал</dt><dd>грузинська кухня, працює з 2004 р.</dd></div>
@@ -157,7 +162,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xoRmIxQndkV2h6T0ZJemNEVTJNVVoxVWxoNlpWRRAB!2m1!1s0x40d4cc019ce0edf3:0x7ee3a502d2358dde!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT2xoRmIxQndkV2h6T0ZJemNEVTJNVVoxVWxoNlpWRRAB" target="_blank" rel="noopener">~25.11.2026</a></dd></div>
  </dl></article><article class="card busy">
  <header class="card-h"><h3><a href="https://solobeer.kiev.ua" target="_blank" rel="noopener">Солом'янська броварня</a></h3><span class="status s-busy">18.12 зайнято (вільні 25.12 і п'ятниці січня)</span></header>
- <p class="meta"><span class="cuisine">пивна (броварня)</span><span class="rating"><b>4,6</b> ★ <span class="muted">8 577 відгуків</span></span><span class="dist">~1,1 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">пивна (броварня)</span><span class="rating"><b>★ 4,6</b> <span class="muted">8 577 відгуків</span></span><span class="dist">~1,1 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>Солом'янська пл., 2Б</dd></div>
   <div><dt>Зал</dt><dd>малий зал на 2-му поверсі до 25 (за старими оглядами «на 30» або «до 60»); великий зал до 150 <span class="warn">для 30 тісно</span></dd></div>
@@ -168,7 +173,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25KaVNVRktja1IzTFUxRk1HTlNNVWxOVjFBdFgxRRAB!2m1!1s0x40d4cebfba93f4f1:0x5f50132a83b5e2!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT25KaVNVRktja1IzTFUxRk1HTlNNVWxOVjFBdFgxRRAB" target="_blank" rel="noopener">~24.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3><a href="https://sytopyano.com.ua/bankety-spi/" target="_blank" rel="noopener">Сито-П'яно Italiano</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">італійська</span><span class="rating"><b>4,6</b> ★ <span class="muted">1 831 відгуків</span></span><span class="dist">~2,7 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">італійська</span><span class="rating"><b>★ 4,6</b> <span class="muted">1 831 відгуків</span></span><span class="dist">~2,7 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>Відрадний просп., 103</dd></div>
   <div><dt>Зал</dt><dd>великий зал до 35 (банкет) / 60 (фуршет); камінний 20; тераса до 40</dd></div>
@@ -179,7 +184,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2t0a1NFdFBSR3BCUjFkWmEzTTROR2xYT1dOcVQxRRAB!2m1!1s0x40d4c957681cf895:0xe6b43fcd57a7e15c!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT2t0a1NFdFBSR3BCUjFkWmEzTTROR2xYT1dOcVQxRRAB" target="_blank" rel="noopener">~23.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3><a href="https://hopsa.io/en/attractions/ukraine,food-drink,ukrains-ki-stravy-566121d7b0" target="_blank" rel="noopener">Українські страви</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">українська</span><span class="rating"><b>4,6</b> ★ <span class="muted">2 581 відгуків</span></span><span class="dist">~2,2 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">українська</span><span class="rating"><b>★ 4,6</b> <span class="muted">2 581 відгуків</span></span><span class="dist">~2,2 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>Відрадний просп., 22</dd></div>
   <div><dt>Зал</dt><dd>основний і 2 банкетні зали</dd></div>
@@ -190,7 +195,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pSaFREaFlSRUpUY0dGeWJFbGlYMGhqUldGeGNuYxAB!2m1!1s0x40d4cc0014e2e231:0xbdc901f6310c97d3!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT2pSaFREaFlSRUpUY0dGeWJFbGlYMGhqUldGeGNuYxAB" target="_blank" rel="noopener">~22.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3><a href="https://top20.ua/kyiv/restoranyi-kafe-baryi/kafe-baryi-pitstserii/kiev-city-grill--bar-kafe-bar.html" target="_blank" rel="noopener">Київ Сіті Гриль Бар</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">гриль; українська, італійська</span><span class="rating"><b>4,6</b> ★ <span class="muted">389 відгуків</span></span><span class="dist">~1,0 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">гриль; українська, італійська</span><span class="rating"><b>★ 4,6</b> <span class="muted">389 відгуків</span></span><span class="dist">~1,0 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Кінцева, 1</dd></div>
   <div><dt>Зал</dt><dd>великий зал до 30; малий до 24</dd></div>
@@ -201,7 +206,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT210aVlYaHNRVmxTVjFoU1ZXbGFkVXRtYlRaZlYyYxAB!2m1!1s0x40d4c94b4f75d3c7:0x8cb6f69ffa1b6193!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT210aVlYaHNRVmxTVjFoU1ZXbGFkVXRtYlRaZlYyYxAB" target="_blank" rel="noopener">~21.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3><a href="https://pub154.com.ua/karaoke/" target="_blank" rel="noopener">PUB 154</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">паб (?)</span><span class="rating"><b>4,8</b> ★ <span class="muted">29 відгуків</span></span><span class="dist">~2,6 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">паб (?)</span><span class="rating"><b>★ 4,8</b> <span class="muted">29 відгуків</span></span><span class="dist">~2,6 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Борщагівська, 154 (ТЦ «Мармелад»)</dd></div>
   <div><dt>Зал</dt><dd>VIP-караоке до 25; банкети до 200</dd></div>
@@ -212,7 +217,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21KeVoxTjRSMHBXVEhreE0xaHJXVGxIYkdReE5tYxAB!2m1!1s0x40d4d1028a7cef8f:0xae882110d8d6ebd6!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT21KeVoxTjRSMHBXVEhreE0xaHJXVGxIYkdReE5tYxAB" target="_blank" rel="noopener">~14.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3><a href="https://kyivmaps.com/blog/top-10-restoraniv-kieva-z-krasimi-stejkami" target="_blank" rel="noopener">MARKOS GRILL HOUSE</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">м'ясна, стейки</span><span class="rating"><b>4,6</b> ★ <span class="muted">154 відгуків</span></span><span class="dist">~1,6 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">м'ясна, стейки</span><span class="rating"><b>★ 4,6</b> <span class="muted">154 відгуків</span></span><span class="dist">~1,6 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Уманська, 50</dd></div>
   <div><dt>Зал</dt><dd>«організація подій»</dd></div>
@@ -228,7 +233,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
  <p>Запасні варіанти далі від Севастопольської площі.</p>
  <div class="grid"><article class="card unknown">
  <header class="card-h"><h3><a href="https://prynada.com.ua/" target="_blank" rel="noopener">Prynada</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">українська (сучасна)</span><span class="rating"><b>4,7</b> ★ <span class="muted">3 167 відгуків</span></span><span class="dist">~10,3 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">українська (сучасна)</span><span class="rating"><b>★ 4,7</b> <span class="muted">3 167 відгуків</span></span><span class="dist">~10,3 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>пр. Івасюка, 24 (Оболонь)</dd></div>
   <div><dt>Зал</dt><dd>«Вишиванка» 10–40</dd></div>
@@ -239,7 +244,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25kTWVHeDZOWGxzVjBrMllVZFJTa2RhUTB0WFNrRRAB!2m1!1s0x40d4d2170779f41b:0xfbf6f90397ec2393!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT25kTWVHeDZOWGxzVjBrMllVZFJTa2RhUTB0WFNrRRAB" target="_blank" rel="noopener">~27.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3><a href="https://top20.ua/kyiv/restoranyi-kafe-baryi/restoranyi/dinastiya-6.html" target="_blank" rel="noopener">Династія</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">європейська, українська</span><span class="rating"><b>4,7</b> ★ <span class="muted">640 відгуків</span></span><span class="dist">~13,7 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">європейська, українська</span><span class="rating"><b>★ 4,7</b> <span class="muted">640 відгуків</span></span><span class="dist">~13,7 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Національної гвардії, 36а</dd></div>
   <div><dt>Зал</dt><dd>мала зала 4–30</dd></div>
@@ -250,7 +255,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25aTWVYQk5TM0ZCY1doNVQybEZhazVaY2xkT1psRRAB!2m1!1s0x40d4d17416d88891:0x4649777ec0b7378b!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT25aTWVYQk5TM0ZCY1doNVQybEZhazVaY2xkT1psRRAB" target="_blank" rel="noopener">~27.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3><a href="https://top20.ua/kyiv/restoranyi-kafe-baryi/restoranyi/hayloft-ukrainian-bbq-restoran.html" target="_blank" rel="noopener">HayLoft 2.0</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">українська, BBQ</span><span class="rating"><b>4,7</b> ★ <span class="muted">3 120 відгуків</span></span><span class="dist">~5,2 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">українська, BBQ</span><span class="rating"><b>★ 4,7</b> <span class="muted">3 120 відгуків</span></span><span class="dist">~5,2 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>пр. Глушкова, 1</dd></div>
   <div><dt>Зал</dt><dd>VIP-зал 8–30</dd></div>
@@ -261,7 +266,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21SdU9UUnBZMGg1Y25kdlZqRm1abXB3WVVST1RuYxAB!2m1!1s0x40d4c8ee62eaaaab:0x8f584a62b87e11ee!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT21SdU9UUnBZMGg1Y25kdlZqRm1abXB3WVVST1RuYxAB" target="_blank" rel="noopener">28.11.2026</a></dd></div>
  </dl></article><article class="card unknown">
  <header class="card-h"><h3><a href="https://de.restaurantguru.com/PLATE-Kiev-3" target="_blank" rel="noopener">Plate</a></h3><span class="status s-unknown">Ще не дзвонили</span></header>
- <p class="meta"><span class="cuisine">?</span><span class="rating"><b>4,6</b> ★ <span class="muted">226 відгуків</span></span><span class="dist">~7,8 км від Севастопольської пл.</span></p>
+ <p class="meta"><span class="cuisine">?</span><span class="rating"><b>★ 4,6</b> <span class="muted">226 відгуків</span></span><span class="dist">~7,8 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Скляренка, 9</dd></div>
   <div><dt>Зал</dt><dd>тераса 10–30</dd></div>
