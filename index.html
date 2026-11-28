@@ -45,6 +45,18 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .foot{color:var(--muted);font-size:13px;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:16px}
 .foot p{margin:0;max-width:80ch}
 @media (max-width:420px){dl div{grid-template-columns:1fr;gap:0}}
+
+.authbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.authbar p{margin:0;flex:1 1 260px;min-width:0;color:var(--muted)}
+.btn{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn:focus-visible,.like:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vote{display:flex;align-items:center;gap:10px}
+.like{font:inherit;font-weight:700;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--free);background:var(--surface);color:var(--free);border-radius:999px;padding:6px 14px;cursor:pointer}
+.like[aria-pressed="true"]{background:var(--free);color:var(--surface)}
+.like:disabled{opacity:.55;cursor:not-allowed}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.err{color:var(--busy)}
 </style>
 </head>
 <body>
@@ -58,6 +70,11 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <li>Гостей: <b>до 30</b></li>
   <li>Підтвердили вільний зал: <b>1</b> з 17</li>
  </ul>
+</section>
+<section class="authbar" id="authbar">
+ <p id="auth-msg">Голосування: поставте 👍 закладу, який вам подобається. Голосувати можна за заклади, що підтвердили вільний зал на 18.12. Щоб проголосувати, увійдіть через Google.</p>
+ <button type="button" class="btn primary" id="signin" hidden>Увійти через Google</button>
+ <button type="button" class="btn" id="signout" hidden>Вийти</button>
 </section>
 <section class="sec">
  <h2>Солом'янський район</h2>
@@ -97,6 +114,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tJd1dtaFZjSGRJY1hod2RrMVdNemxXTWxOaFVuYxAB!2m1!1s0x40d4ceecc49e888f:0xf72cc211b543af42!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT2tJd1dtaFZjSGRJY1hod2RrMVdNemxXTWxOaFVuYxAB" target="_blank" rel="noopener">~27.11.2026</a></dd></div>
  </dl></article><article class="card free">
  <header class="card-h"><h3><a href="https://de.restaurantguru.com/Megobari-Kiev" target="_blank" rel="noopener">Megobari</a></h3><span class="status s-free">18.12 вільно</span></header>
+ <div class="vote" data-venue="megobari"><button type="button" class="like" disabled aria-pressed="false"><span aria-hidden="true">👍</span> <span class="like-label">Подобається</span></button><span class="count" aria-live="polite">…</span></div>
  <p class="meta"><span class="cuisine">грузинська</span><span class="rating"><b>4,6</b> ★ <span class="muted">488 відгуків</span></span><span class="dist">~0,8 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>вул. Максима Кривоноса, 27</dd></div>
@@ -261,5 +279,83 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
  <p>Дати останніх відгуків приблизні: Google показує їх як «тиждень тому», «місяць тому».</p>
 </footer>
 </main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDJUiSvdchjwS1Nf4I07rXaWlm3_2ER8Es",
+  authDomain: "korporatyv-18-grudnya.firebaseapp.com",
+  projectId: "korporatyv-18-grudnya",
+  storageBucket: "korporatyv-18-grudnya.firebasestorage.app",
+  messagingSenderId: "639396698112",
+  appId: "1:639396698112:web:3f9dca629ef0761d65a0e5"
+});
+const auth = getAuth(app);
+auth.languageCode = "uk";
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+
+const msg = document.getElementById("auth-msg");
+const btnIn = document.getElementById("signin");
+const btnOut = document.getElementById("signout");
+const votes = [...document.querySelectorAll(".vote")];
+let user = null, likes = [];
+
+function render() {
+  for (const v of votes) {
+    const id = v.dataset.venue;
+    const n = likes.filter(l => l.venue === id).length;
+    const mine = !!user && likes.some(l => l.venue === id && l.uid === user.uid);
+    const b = v.querySelector(".like");
+    b.disabled = !user;
+    b.setAttribute("aria-pressed", String(mine));
+    b.querySelector(".like-label").textContent = mine ? "Ви вподобали" : "Подобається";
+    b.title = user ? (mine ? "Натисніть, щоб зняти лайк" : "Поставити лайк") : "Увійдіть через Google, щоб проголосувати";
+    v.querySelector(".count").textContent = n + " " + (n % 10 === 1 && n % 100 !== 11 ? "лайк" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "лайки" : "лайків"));
+  }
+}
+function setMsg(t, isErr) { msg.textContent = t; msg.classList.toggle("err", !!isErr); }
+
+onSnapshot(collection(db, "likes"), s => { likes = s.docs.map(d => d.data()); render(); },
+  e => { setMsg("Не вдалося завантажити голоси. Оновіть сторінку.", true); });
+
+onAuthStateChanged(auth, u => {
+  user = u;
+  btnIn.hidden = !!u; btnOut.hidden = !u;
+  if (u) setMsg("Ви увійшли як " + (u.displayName || u.email || "користувач Google") + ". Натисніть 👍 біля закладу; повторне натискання знімає лайк.");
+  else setMsg("Голосування: поставте 👍 закладу, який вам подобається. Голосувати можна за заклади, що підтвердили вільний зал на 18.12. Щоб проголосувати, увійдіть через Google.");
+  render();
+});
+getRedirectResult(auth).catch(() => {});
+
+btnIn.addEventListener("click", async () => {
+  try { await signInWithPopup(auth, provider); }
+  catch (e) {
+    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") {
+      try { await signInWithRedirect(auth, provider); return; } catch (e2) {}
+    }
+    if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return;
+    setMsg("Не вдалося увійти. Якщо сторінку відкрито всередині WhatsApp чи іншого застосунку, відкрийте її в Chrome або Safari і спробуйте ще раз.", true);
+  }
+});
+btnOut.addEventListener("click", () => signOut(auth));
+
+for (const v of votes) {
+  v.querySelector(".like").addEventListener("click", async () => {
+    if (!user) return;
+    const id = v.dataset.venue;
+    const ref = doc(db, "likes", id + "_" + user.uid);
+    const mine = likes.some(l => l.venue === id && l.uid === user.uid);
+    try {
+      if (mine) await deleteDoc(ref);
+      else await setDoc(ref, { venue: id, uid: user.uid, ts: serverTimestamp() });
+    } catch (e) { setMsg("Не вдалося зберегти голос. Спробуйте ще раз.", true); }
+  });
+}
+render();
+</script>
 </body>
 </html>
