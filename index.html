@@ -279,8 +279,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot, doc, getDoc, writeBatch, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyDJUiSvdchjwS1Nf4I07rXaWlm3_2ER8Es",
@@ -290,47 +289,77 @@ const app = initializeApp({
   messagingSenderId: "639396698112",
   appId: "1:639396698112:web:3f9dca629ef0761d65a0e5"
 });
-const auth = getAuth(app);
 const db = getFirestore(app);
-
 const msg = document.getElementById("auth-msg");
 const votes = [...document.querySelectorAll(".vote")];
-let user = null, likes = [];
 
+// Per-browser secret: identifies this browser's likes without any sign-in.
+function browserSecret() {
+  const key = "korporatyv-vote-secret";
+  let s = null;
+  try { s = localStorage.getItem(key); } catch (e) {}
+  if (!s || !/^[A-Za-z0-9]{32}$/.test(s)) {
+    const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const r = crypto.getRandomValues(new Uint8Array(32));
+    s = Array.from(r, x => abc[x % abc.length]).join("");
+    try { localStorage.setItem(key, s); } catch (e) {}
+  }
+  return s;
+}
+const secret = browserSecret();
+const counts = {};
+const mine = {};
+const busy = {};
+
+function word(n) {
+  return n % 10 === 1 && n % 100 !== 11 ? "лайк" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "лайки" : "лайків");
+}
 function render() {
   for (const v of votes) {
     const id = v.dataset.venue;
-    const n = likes.filter(l => l.venue === id).length;
-    const mine = !!user && likes.some(l => l.venue === id && l.uid === user.uid);
+    const n = counts[id] || 0;
     const b = v.querySelector(".like");
-    b.disabled = !user;
-    b.setAttribute("aria-pressed", String(mine));
-    b.querySelector(".like-label").textContent = mine ? "Ви вподобали" : "Подобається";
-    b.title = user ? (mine ? "Натисніть, щоб зняти лайк" : "Поставити лайк") : "Зачекайте, голосування завантажується";
-    v.querySelector(".count").textContent = n + " " + (n % 10 === 1 && n % 100 !== 11 ? "лайк" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "лайки" : "лайків"));
+    b.disabled = mine[id] === undefined || !!busy[id];
+    b.setAttribute("aria-pressed", String(!!mine[id]));
+    b.querySelector(".like-label").textContent = mine[id] ? "Ви вподобали" : "Подобається";
+    b.title = mine[id] ? "Натисніть, щоб зняти лайк" : "Поставити лайк";
+    v.querySelector(".count").textContent = n + " " + word(n);
   }
 }
-function setMsg(t, isErr) { msg.textContent = t; msg.classList.toggle("err", !!isErr); }
+function setMsg(t) { msg.textContent = t; msg.classList.add("err"); }
 
-onSnapshot(collection(db, "likes"), s => { likes = s.docs.map(d => d.data()); render(); },
-  e => { setMsg("Не вдалося завантажити голоси. Оновіть сторінку.", true); });
-
-onAuthStateChanged(auth, u => {
-  user = u;
-  if (!u) signInAnonymously(auth).catch(() => setMsg("Не вдалося підготувати голосування. Оновіть сторінку.", true));
+onSnapshot(collection(db, "counts"), s => {
+  for (const d of s.docs) counts[d.id] = d.data().n || 0;
   render();
-});
+}, () => setMsg("Не вдалося завантажити голоси. Оновіть сторінку."));
 
 for (const v of votes) {
+  const id = v.dataset.venue;
+  getDoc(doc(db, "likes", id + "_" + secret))
+    .then(d => { mine[id] = d.exists(); render(); })
+    .catch(() => { mine[id] = false; render(); });
   v.querySelector(".like").addEventListener("click", async () => {
-    if (!user) return;
-    const id = v.dataset.venue;
-    const ref = doc(db, "likes", id + "_" + user.uid);
-    const mine = likes.some(l => l.venue === id && l.uid === user.uid);
+    if (busy[id] || mine[id] === undefined) return;
+    busy[id] = true; render();
+    const like = doc(db, "likes", id + "_" + secret);
+    const count = doc(db, "counts", id);
+    const batch = writeBatch(db);
     try {
-      if (mine) await deleteDoc(ref);
-      else await setDoc(ref, { venue: id, uid: user.uid, ts: serverTimestamp() });
-    } catch (e) { setMsg("Не вдалося зберегти голос. Спробуйте ще раз.", true); }
+      if (mine[id]) {
+        batch.set(count, { n: increment(-1), last: secret }, { merge: true });
+        batch.delete(like);
+        await batch.commit();
+        mine[id] = false;
+      } else {
+        batch.set(count, { n: increment(1), last: secret }, { merge: true });
+        batch.set(like, { ts: serverTimestamp() });
+        await batch.commit();
+        mine[id] = true;
+      }
+    } catch (e) {
+      setMsg("Не вдалося зберегти голос. Спробуйте ще раз.");
+    }
+    busy[id] = false; render();
   });
 }
 render();
