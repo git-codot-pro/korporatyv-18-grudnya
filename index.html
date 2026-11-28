@@ -5,51 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Корпоратив 18 грудня</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>body{margin:0}img{max-width:100%}</style>
 <style>
-/* Layout: winter invitation. Single deliberate dark look: night navy paper, gold foil rules and frames. Masthead like an invitation card, then framed menu-style venue cards. */
-:root{--bg:#101a33;--paper:#14213d;--card:#18284a;--ink:#f3ead7;--muted:#b9b2a2;--gold:#d4a94e;--gold-soft:#d4a94e55;--gold-ink:#1a1405;--free:#e7c46f;--busy:#e08a7a;--warn:#f0c987;
---display:"Cormorant Garamond","Georgia","Times New Roman",serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
-.wrap{max-width:1180px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
-a{color:var(--gold);text-underline-offset:3px;text-decoration-color:var(--gold-soft)} a:hover{text-decoration-color:var(--gold)} a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.mast{position:relative;background:var(--paper);border:1px solid var(--gold);border-radius:4px;padding:40px clamp(18px,5vw,56px);display:grid;gap:16px;justify-items:center;text-align:center;overflow:hidden}
-.mast::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold-soft);border-radius:2px;pointer-events:none}
-.flake{width:26px;height:26px;color:var(--gold)}
-.eyebrow{font-family:var(--display);font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,7vw,76px);line-height:1;margin:0;text-wrap:balance;letter-spacing:.01em}
-h1 .date{display:block;color:var(--gold);font-style:italic;font-weight:600}
-.rule{width:min(320px,70%);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.lead{max-width:62ch;margin:0;color:var(--muted)}
-.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:4px 0 0;padding:0;list-style:none}
-.facts li{border:1px solid var(--gold-soft);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
-.facts b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
-h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.6vw,34px);margin:0;display:flex;align-items:center;gap:14px}
-h2::after{content:"";flex:1;height:1px;background:var(--gold-soft)}
+/* Layout: snowy night. Deliberate single dark look: deep night-blue sky, slow falling snow behind everything, frosted-glass cards with an icy blue accent. */
+:root{--bg:#0b1726;--bg2:#10233a;--glass:rgba(255,255,255,.07);--glass-strong:rgba(255,255,255,.12);--frost:rgba(255,255,255,.18);--ink:#eaf1f8;--muted:#9fb3c8;--ice:#8fd3ff;--ice-ink:#0b1726;--busy:#ff9a8b;--warn:#ffd27a;
+--gold:var(--ice);--gold-soft:var(--frost);--gold-ink:var(--ice-ink);
+--display:"Unbounded","Segoe UI",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+body{background:var(--bg);background-image:radial-gradient(1200px 600px at 80% -10%,#1d3b5e 0%,transparent 60%),radial-gradient(900px 500px at 0% 0%,#14304d 0%,transparent 55%);background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;font-variant-numeric:lining-nums}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx,0),105vh,0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+a{color:var(--ice);text-underline-offset:3px;text-decoration-color:rgba(143,211,255,.4)} a:hover{text-decoration-color:var(--ice)} a:focus-visible{outline:2px solid var(--ice);outline-offset:2px;border-radius:4px}
+.mast{display:grid;gap:16px;padding-block:24px 8px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);font-weight:600}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,7.2vw,84px);line-height:.98;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1 .date{color:var(--ice)}
+.lead{max-width:62ch;margin:0;color:var(--muted);font-size:16px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 0;padding:0;list-style:none}
+.facts li{background:var(--glass);border:1px solid var(--frost);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--muted);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.facts b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:-.01em}
 .sec{display:grid;gap:14px}.sec>p{margin:0;color:var(--muted);max-width:70ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--gold-soft);border-radius:4px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0;position:relative}
-.card.free{border-color:var(--gold);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--gold-soft)}
+.card{background:var(--glass);border:1px solid var(--frost);border-radius:22px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card.free{background:var(--glass-strong);border-color:var(--ice);box-shadow:0 0 0 1px var(--ice),0 18px 40px -18px rgba(143,211,255,.55)}
 .card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.card h3{font-family:var(--display);font-weight:700;font-size:24px;margin:0;line-height:1.1;min-width:0}
-.card h3 a{color:var(--ink);text-decoration-color:var(--gold-soft)}
-.status{flex:none;max-width:55%;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;text-align:right;border:1px solid currentColor}
-.card h3,h1,h2,dt,.count{font-variant-numeric:lining-nums}
-.s-free{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}.s-busy{color:var(--busy)}.s-unknown{color:var(--muted)}
+.card h3{font-family:var(--display);font-weight:700;font-size:19px;margin:0;line-height:1.2;min-width:0;letter-spacing:-.01em}
+.card h3 a{color:var(--ink);text-decoration-color:var(--frost)}
+.status{flex:none;max-width:55%;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;text-align:right}
+.s-free{background:var(--ice);color:var(--ice-ink)}.s-busy{background:rgba(255,154,139,.15);color:var(--busy)}.s-unknown{background:var(--glass);color:var(--muted);border:1px solid var(--frost)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-size:14px;color:var(--muted)}
-.rating b{color:var(--gold);font-weight:500;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}
+.rating b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}
 .dist{font-variant-numeric:tabular-nums}
-dl{margin:0;display:grid;gap:7px;border-top:1px solid var(--gold-soft);padding-top:12px}
+dl{margin:0;display:grid;gap:7px;border-top:1px solid var(--frost);padding-top:12px}
 dl div{display:grid;grid-template-columns:112px 1fr;gap:8px}
-dt{font-family:var(--display);font-size:15px;font-weight:600;color:var(--gold);line-height:1.4}
+dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
 dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .phone{user-select:all;font-variant-numeric:tabular-nums}
-.warn{display:inline-block;border:1px solid var(--warn);color:var(--warn);font-size:12px;padding:0 8px;border-radius:999px}
-.foot{color:var(--muted);font-size:13px;display:grid;gap:6px;border-top:1px solid var(--gold-soft);padding-top:18px;text-align:center;justify-items:center}
+.warn{display:inline-block;background:rgba(255,210,122,.14);color:var(--warn);font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px}
+.foot{color:var(--muted);font-size:13px;display:grid;gap:6px;border-top:1px solid var(--frost);padding-top:18px}
 .foot p{margin:0;max-width:80ch}
 @media (max-width:420px){dl div{grid-template-columns:1fr;gap:0}}
-@media (prefers-reduced-motion:no-preference){.flake{animation:spin 24s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
 
 .authbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;border-top:1px solid var(--gold-soft);border-bottom:1px solid var(--gold-soft);padding:14px 8px;font-size:14px;text-align:center}
 .authbar p{margin:0;max-width:70ch;color:var(--muted)}
@@ -64,13 +63,12 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div>
 <main class="wrap">
 <section class="mast">
- <svg class="flake" viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M20 3v34M5.3 11.5l29.4 17M5.3 28.5l29.4-17"/><path d="M15 6l5 4 5-4M15 34l5-4 5 4M6 17l6-1-2-6M34 23l-6 1 2 6M6 23l6 1-2 6M34 17l-6-1 2-6"/></g></svg>
- <span class="eyebrow">Запрошення · Київ</span>
- <h1>Корпоратив у п'ятницю, <span class="date">18 грудня 2026</span></h1>
- <div class="rule"></div>
- <p class="lead">Обираємо ресторан біля Севастопольської площі для компанії до 30 гостей. Тут заклади з банкетним залом, рейтингом Google від 4,6 і відгуками за 2026 рік. Золотою рамкою позначено ресторан, який підтвердив вільний зал на 18.12.</p>
+ <span class="eyebrow">Новорічний корпоратив · Київ</span>
+ <h1>Сніжна п'ятниця, <span class="date">18 грудня</span></h1>
+ <p class="lead">Обираємо ресторан біля Севастопольської площі для компанії до 30 гостей. Тут заклади з банкетним залом, рейтингом Google від 4,6 і відгуками за 2026 рік. Світлою рамкою позначено ресторан, який підтвердив вільний зал на 18.12.</p>
  <ul class="facts">
   <li>Дата: <b>пт, 18.12.2026</b></li>
   <li>Гостей: <b>до 30</b></li>
@@ -283,6 +281,12 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
  <p>Дати останніх відгуків приблизні: Google показує їх як «тиждень тому», «місяць тому».</p>
 </footer>
 </main>
+<script>
+(function(){var s=document.querySelector('.snow');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var n=Math.min(70,Math.round(innerWidth/18));for(var i=0;i<n;i++){var f=document.createElement('i');var z=2+Math.random()*4;
+f.style.left=(Math.random()*100)+'vw';f.style.width=f.style.height=z+'px';f.style.opacity=(.35+Math.random()*.5).toFixed(2);
+f.style.setProperty('--dx',(Math.random()*80-40)+'px');f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';s.appendChild(f);}})();
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, onSnapshot, doc, getDoc, writeBatch, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
