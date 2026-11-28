@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Корпоратив 18 грудня</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Rubik:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500&display=swap">
 <style>body{margin:0}img{max-width:100%}</style>
 <style>
 /* Layout: winter invitation. Single deliberate dark look: night navy paper, gold foil rules and frames. Masthead like an invitation card, then framed menu-style venue cards. */
 :root{--bg:#101a33;--paper:#14213d;--card:#18284a;--ink:#f3ead7;--muted:#b9b2a2;--gold:#d4a94e;--gold-soft:#d4a94e55;--gold-ink:#1a1405;--free:#e7c46f;--busy:#e08a7a;--warn:#f0c987;
---display:"Cormorant Garamond","Georgia","Times New Roman",serif;--body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+--display:"Cormorant Garamond","Georgia","Times New Roman",serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
 .wrap{max-width:1180px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
 a{color:var(--gold);text-underline-offset:3px;text-decoration-color:var(--gold-soft)} a:hover{text-decoration-color:var(--gold)} a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -35,6 +35,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--gold-soft)}
 .card h3{font-family:var(--display);font-weight:700;font-size:24px;margin:0;line-height:1.1;min-width:0}
 .card h3 a{color:var(--ink);text-decoration-color:var(--gold-soft)}
 .status{flex:none;max-width:55%;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;text-align:right;border:1px solid currentColor}
+.card h3,h1,h2,dt,.count{font-variant-numeric:lining-nums}
 .s-free{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}.s-busy{color:var(--busy)}.s-unknown{color:var(--muted)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-size:14px;color:var(--muted)}
 .rating b{color:var(--gold);font-weight:500;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}
@@ -58,7 +59,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .like[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
 .like:disabled{opacity:.55;cursor:wait}
 .like:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.count{font-family:var(--display);font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.count{font-family:var(--display);font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 .err{color:var(--busy)!important}
 </style>
 </head>
@@ -161,7 +162,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
   <div><dt>Примітка</dt><dd>місткість треба уточнити</dd></div>
   <div><dt>Останній відгук</dt><dd><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xoRmIxQndkV2h6T0ZJemNEVTJNVVoxVWxoNlpWRRAB!2m1!1s0x40d4cc019ce0edf3:0x7ee3a502d2358dde!3m1!1s2@1:Ci9DQUlRQUNvZENodHljRjlvT2xoRmIxQndkV2h6T0ZJemNEVTJNVVoxVWxoNlpWRRAB" target="_blank" rel="noopener">~25.11.2026</a></dd></div>
  </dl></article><article class="card busy">
- <header class="card-h"><h3><a href="https://solobeer.kiev.ua" target="_blank" rel="noopener">Солом'янська броварня</a></h3><span class="status s-busy">18.12 зайнято (вільні 25.12 і п'ятниці січня)</span></header>
+ <header class="card-h"><h3><a href="https://solobeer.kiev.ua" target="_blank" rel="noopener">Солом'янська броварня</a></h3><span class="status s-busy">Зайнято 18.12</span></header>
  <p class="meta"><span class="cuisine">пивна (броварня)</span><span class="rating"><b>★ 4,6</b> <span class="muted">8 577 відгуків</span></span><span class="dist">~1,1 км від Севастопольської пл.</span></p>
  <dl>
   <div><dt>Адреса</dt><dd>Солом'янська пл., 2Б</dd></div>
