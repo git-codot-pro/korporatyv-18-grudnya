@@ -72,9 +72,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
  </ul>
 </section>
 <section class="authbar" id="authbar">
- <p id="auth-msg">Голосування: поставте 👍 закладу, який вам подобається. Голосувати можна за заклади, що підтвердили вільний зал на 18.12. Щоб проголосувати, увійдіть через Google.</p>
- <button type="button" class="btn primary" id="signin" hidden>Увійти через Google</button>
- <button type="button" class="btn" id="signout" hidden>Вийти</button>
+ <p id="auth-msg">Голосування: поставте 👍 закладу, який вам подобається. Голосувати можна за заклади, що підтвердили вільний зал на 18.12. Один лайк на заклад з одного браузера; повторне натискання знімає лайк.</p>
 </section>
 <section class="sec">
  <h2>Солом'янський район</h2>
@@ -281,7 +279,7 @@ dd{margin:0;min-width:0;overflow-wrap:anywhere}
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp({
@@ -293,14 +291,9 @@ const app = initializeApp({
   appId: "1:639396698112:web:3f9dca629ef0761d65a0e5"
 });
 const auth = getAuth(app);
-auth.languageCode = "uk";
 const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
-provider.setCustomParameters({ prompt: "select_account" });
 
 const msg = document.getElementById("auth-msg");
-const btnIn = document.getElementById("signin");
-const btnOut = document.getElementById("signout");
 const votes = [...document.querySelectorAll(".vote")];
 let user = null, likes = [];
 
@@ -313,7 +306,7 @@ function render() {
     b.disabled = !user;
     b.setAttribute("aria-pressed", String(mine));
     b.querySelector(".like-label").textContent = mine ? "Ви вподобали" : "Подобається";
-    b.title = user ? (mine ? "Натисніть, щоб зняти лайк" : "Поставити лайк") : "Увійдіть через Google, щоб проголосувати";
+    b.title = user ? (mine ? "Натисніть, щоб зняти лайк" : "Поставити лайк") : "Зачекайте, голосування завантажується";
     v.querySelector(".count").textContent = n + " " + (n % 10 === 1 && n % 100 !== 11 ? "лайк" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "лайки" : "лайків"));
   }
 }
@@ -324,24 +317,9 @@ onSnapshot(collection(db, "likes"), s => { likes = s.docs.map(d => d.data()); re
 
 onAuthStateChanged(auth, u => {
   user = u;
-  btnIn.hidden = !!u; btnOut.hidden = !u;
-  if (u) setMsg("Ви увійшли як " + (u.displayName || u.email || "користувач Google") + ". Натисніть 👍 біля закладу; повторне натискання знімає лайк.");
-  else setMsg("Голосування: поставте 👍 закладу, який вам подобається. Голосувати можна за заклади, що підтвердили вільний зал на 18.12. Щоб проголосувати, увійдіть через Google.");
+  if (!u) signInAnonymously(auth).catch(() => setMsg("Не вдалося підготувати голосування. Оновіть сторінку.", true));
   render();
 });
-getRedirectResult(auth).catch(() => {});
-
-btnIn.addEventListener("click", async () => {
-  try { await signInWithPopup(auth, provider); }
-  catch (e) {
-    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") {
-      try { await signInWithRedirect(auth, provider); return; } catch (e2) {}
-    }
-    if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return;
-    setMsg("Не вдалося увійти. Якщо сторінку відкрито всередині WhatsApp чи іншого застосунку, відкрийте її в Chrome або Safari і спробуйте ще раз.", true);
-  }
-});
-btnOut.addEventListener("click", () => signOut(auth));
 
 for (const v of votes) {
   v.querySelector(".like").addEventListener("click", async () => {
